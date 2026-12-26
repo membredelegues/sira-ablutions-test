@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sira — Bible 3D d'Adam (Angles &amp; Expressions pour Blender)</title>
+  <style>
+    :root {
+      --bg: #171311;
+      --card: #231d1a;
+      --border: #3a302b;
+      --text: #faf3ea;
+      --muted: #bcae9f;
+      --accent: #e87928;
+      --teal: #2a8ea0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    h1 { font-size: clamp(1.35rem, 4vw, 2rem); margin-bottom: 6px; }
+    p.sub { color: var(--muted); font-size: 0.95rem; }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px;
+    }
+    .btn {
+      display: inline-block; padding: 8px 14px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none; font-size: 0.86rem; font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    h2 {
+      font-size: 1.2rem; margin: 28px 0 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .sheet {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; margin-bottom: 16px;
+    }
+    .sheet img { width: 100%; display: block; }
+    .sheet .cap {
+      padding: 10px 14px; font-size: 0.9rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .sheet .cap strong { color: var(--text); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .tile {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+    }
+    .tile img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .tile.sq img { aspect-ratio: 1/1; }
+    .tile .cap {
+      padding: 8px 12px; font-size: 0.85rem; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .dl {
+      color: var(--accent); text-decoration: none; font-size: 0.8rem; font-weight: 700;
+    }
+
+    .brief-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; margin-top: 24px;
+    }
+    .brief-box pre {
+      white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem; color: #f0e4d6; background: #14100e;
+      padding: 14px; border-radius: 10px; border: 1px solid #302723; margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Adam — Bible de Référence 3D (Angles &amp; Expressions)</h1>
+      <p class="sub">Fiches complètes générées à partir du visage 3D validé (<code>feat/visage-adam</code>) pour reprise directe sous Blender</p>
+      <div class="nav">
+        <a class="btn btn-accent" href="#angles">1. Angles (Profil / Haut / Bas)</a>
+        <a class="btn btn-accent" href="#expressions">2. Expressions (6 Shape Keys)</a>
+        <a class="btn" href="#dos">3. Dos &amp; 3/4 Dos</a>
+        <a class="btn" href="#glb3d">4. 9 Vues du .glb actuel</a>
+        <a class="btn btn-teal" href="#brief">Brief à copier pour Claude</a>
+      </div>
+    </header>
+
+    <h2 id="angles">
+      <span>1. Planche des Angles (Profil · Un peu d'en haut · Un peu d'en bas · 3/4)</span>
+      <a class="btn" href="adam-bible/planche_angles_blender.jpg" download="adam_angles_blender.jpg">Télécharger la planche</a>
+    </h2>
+    <div class="sheet">
+      <img src="adam-bible/planche_angles_blender.jpg?v=1" alt="Planche angles Adam pour Blender" />
+      <div class="cap">
+        <span><strong>Haut-gauche :</strong> Profil strict 90° · <strong>Haut-droite :</strong> Un peu d'en haut (+20°) · <strong>Bas-gauche :</strong> Un peu d'en bas (-18°) · <strong>Bas-droite :</strong> 3/4 Face</span>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="tile sq"><img src="adam-bible/01_face_3d.jpg?v=1" alt="Face exacte"><div class="cap"><span>Face exacte (3D)</span><a class="dl" href="adam-bible/01_face_3d.jpg" download>JPG</a></div></div>
+      <div class="tile"><img src="adam-bible/angle_profil.jpg?v=1" alt="Profil strict"><div class="cap"><span>Profil strict (90°)</span><a class="dl" href="adam-bible/angle_profil.jpg" download>JPG</a></div></div>
+      <div class="tile"><img src="adam-bible/angle_un_peu_haut.jpg?v=1" alt="Un peu d'en haut"><div class="cap"><span>Un peu d'en haut (+20°)</span><a class="dl" href="adam-bible/angle_un_peu_haut.jpg" download>JPG</a></div></div>
+      <div class="tile"><img src="adam-bible/angle_un_peu_bas.jpg?v=1" alt="Un peu d'en bas"><div class="cap"><span>Un peu d'en bas (-18°)</span><a class="dl" href="adam-bible/angle_un_peu_bas.jpg" download>JPG</a></div></div>
+      <div class="tile"><img src="adam-bible/angle_34_face.jpg?v=1" alt="3/4 Face"><div class="cap"><span>3/4 Face (40°)</span><a class="dl" href="adam-bible/angle_34_face.jpg" download>JPG</a></div></div>
+    </div>
+
+    <h2 id="expressions">
+      <span>2. Planche des 6 Expressions du visage (Shape Keys Blender)</span>
+      <a class="btn" href="adam-bible/planche_expressions_blender.jpg" download="adam_expressions_blender.jpg">Télécharger la planche</a>
+    </h2>
+    <div class="sheet">
+      <img src="adam-bible/planche_expressions_blender.jpg?v=1" alt="Planche 6 expressions Adam" />
+      <div class="cap">
+        <span><strong>Haut :</strong> Sourire doux (Neutre) · Grand sourire / Rire · Énervé / Déterminé &nbsp;|&nbsp; <strong>Bas :</strong> Inquiet / Triste · Surpris · Parole</span>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="tile"><img src="adam-bible/expr_01_sourire_doux.jpg?v=1" alt="Sourire doux"><div class="cap"><span>1. Sourire doux (Repos)</span><a class="dl" href="adam-bible/expr_01_sourire_doux.jpg" download>JPG</a></div></div>
+      <div class="tile"><img src="adam-bible/expr_02_grand_sourire.jpg?v=1" alt="Grand sourire"><div class="cap"><span>2. Grand sourire / Joyeux</span><a class="dl" href="adam-bible/expr_02_grand_sourire.jpg" download>JPG</a></div></div>
+      <div class="tile"><img src="adam-bible/expr_03_enerve.jpg?v=1" alt="Énervé"><div class="cap"><span>3. Énervé / Déterminé</span><a class="dl" href="adam-bible/expr_03_enerve.jpg" download>JPG</a></div></div>
+      <div class="tile"><img src="adam-bible/expr_04_inquiet.jpg?v=1" alt="Inquiet / Triste"><div class="cap"><span>4. Inquiet / Triste</span><a class="dl" href="adam-bible/expr_04_inquiet.jpg" download>JPG</a></div></div>
+      <div class="tile"><img src="adam-bible/expr_05_surpris.jpg?v=1" alt="Surpris"><div class="cap"><span>5. Surpris / Émerveillé</span><a class="dl" href="adam-bible/expr_05_surpris.jpg" download>JPG</a></div></div>
+      <div class="tile"><img src="adam-bible/expr_06_parole.jpg?v=1" alt="Parole"><div class="cap"><span>6. En train de parler</span><a class="dl" href="adam-bible/expr_06_parole.jpg" download>JPG</a></div></div>
+    </div>
+
+    <h2 id="dos">
+      <span>3. Dos 360° &amp; 3/4 Dos (Boucles + nuque + oreilles)</span>
+      <a class="btn" href="adam-bible/planche_dos_blender.jpg" download="adam_dos_blender.jpg">Télécharger la planche</a>
+    </h2>
+    <div class="sheet">
+      <img src="adam-bible/planche_dos_blender.jpg?v=1" alt="Dos et 3/4 dos Adam" />
+      <div class="cap"><span><strong>Gauche :</strong> Dos strict 180° · <strong>Droite :</strong> 3/4 Dos 135° (boucles brunes superposées, nuque dégradée courte, oreilles bien collées)</span></div>
+    </div>
+
+    <h2 id="glb3d">
+      <span>4. Rendus réels du .glb actuel (9 angles exacts du mesh dans Godot)</span>
+      <a class="btn" href="adam-bible/sheet_3d_9angles.jpg" download="adam_glb_9angles.jpg">Télécharger les 9 vues</a>
+    </h2>
+    <div class="sheet">
+      <img src="adam-bible/sheet_3d_9angles.jpg?v=1" alt="9 angles réels du GLB d'Adam" />
+      <div class="cap"><span>Rendu réel sans shader de <code>assets/hero/hero-boy.glb</code> sur la branche <code>feat/visage-adam</code> (proportions exactes tête / cou / col / épaules).</span></div>
+    </div>
+
+    <section class="brief-box" id="brief">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0;">Brief prêt à copier-coller pour Claude (Blender)</h2>
+        <button class="btn btn-accent" id="copyBtn">Copier le brief</button>
+      </div>
+      <pre id="briefText">Voici la bible visuelle complète d'Adam à reproduire / affiner sous Blender (à partir de notre base validée sur la branche feat/visage-adam, commit 7a9e726) :
+
+- Fichier de base dans le dépôt membredelegues/sira-v2 (branche feat/visage-adam) :
+  assets/hero/hero-boy.glb
+  assets/hero/hero-boy_Material_0_baseColor.jpg
+
+- Page des planches de référence (téléchargeables en HD) :
+  https://membredelegues.github.io/sira-ablutions-test/adam-bible-blender.html
+
+Objectif sous Blender :
+1. Garder exactement cette identité visuelle Pixar (tête compacte et mignonne, oreilles bien rentrées, petit nez rond de profil, yeux noisette grands et 100 % symétriques, peau chaude avec légères taches de rousseur, cheveux bouclés brun foncé avec la mèche sur le front et nuque dégradée).
+2. Nettoyer/resculpter proprement la géométrie de profil (joues, nez, oreilles, nuque) et la topologie faciale en gardant les mêmes proportions tête/corps/col que dans assets/hero/hero-boy.glb.
+3. Conserver intégralement le squelette Mixamo (noms d'os, hiérarchie, poids du corps et des vêtements) ainsi que la veste turquoise/blanche/orange et la sacoche.
+4. Créer si possible des Shape Keys propres pour les 6 expressions de la planche : Sourire doux (Basis), Grand sourire, Énervé/Déterminé, Inquiet/Triste, Surpris, Parole (bouche ouverte) + Clignement.</pre>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const txt = document.getElementById('briefText').textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const b = document.getElementById('copyBtn');
+        b.textContent = 'Copié !';
+        setTimeout(() => b.textContent = 'Copier le brief', 1800);
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
