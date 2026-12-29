@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sira — Finition Adam (main Avatar SDK) : Avant / Après</title>
+<style>
+  :root{--bg:#12100e;--card:#1c1815;--gold:#e6b65c;--ink:#f5efe6;--mut:#b5a795;--line:#322a23;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
+  header{padding:24px 18px 16px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#211a14,#12100e)}
+  h1{margin:0 0 6px;font-size:clamp(20px,4vw,28px);color:var(--gold);letter-spacing:.3px}
+  .sub{margin:0 auto;max-width:780px;color:var(--mut);font-size:14px}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .badge{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#241e18;color:#e7d9c6}
+  .badge.ok{border-color:#4b7a4f;background:#1a2b1c;color:#a9e6ae}
+  main{max-width:1180px;margin:0 auto;padding:18px}
+  .slider-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:22px}
+  .slider-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#26201a;color:var(--ink);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600}
+  .tab.active{background:var(--gold);color:#1a130c;border-color:var(--gold)}
+  .cmp{position:relative;width:100%;max-width:680px;aspect-ratio:1/1;margin:0 auto;border-radius:12px;overflow:hidden;user-select:none;touch-action:none;border:1px solid var(--line);background:#000}
+  .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .cmp .after-clip{position:absolute;inset:0;overflow:hidden;width:50%}
+  .cmp .after-clip img{width:100%;max-width:none}
+  .cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--gold);box-shadow:0 0 10px rgba(0,0,0,.7);transform:translateX(-1.5px);pointer-events:none}
+  .cmp .knob{position:absolute;top:50%;left:50%;width:42px;height:42px;border-radius:50%;background:var(--gold);color:#1a130c;font-weight:900;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 4px 14px rgba(0,0,0,.6);pointer-events:none;font-size:16px}
+  .lbl{position:absolute;top:12px;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;background:rgba(12,10,8,.76);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.12)}
+  .lbl.l{left:12px;color:#ffd099}
+  .lbl.r{right:12px;color:#a9f0b0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .card h3{margin:0;padding:11px 14px;font-size:14px;color:var(--gold);border-bottom:1px solid var(--line)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#0a0908}
+  .pair figure{margin:0;position:relative}
+  .pair img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+  .pair figcaption{position:absolute;bottom:6px;left:6px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.72)}
+  .notes{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--mut)}
+  .notes ul{margin:8px 0 0;padding-left:18px}
+  .notes li{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Adam (main Avatar SDK) — Finition 2K &amp; Matières Godot</h1>
+  <p class="sub">Captures réelles rendues dans Godot 4.7.2 sous soleil de La Mecque (mêmes caméras, même lumière, mêmes 52 expressions ARKit intactes).</p>
+  <div class="badges">
+    <span class="badge ok">Branche test : feat/adam-asdk-finition</span>
+    <span class="badge">main intact</span>
+    <span class="badge">52 blendshapes ARKit conservées</span>
+    <span class="badge">Atlas 2K Pixar + Teinte calibrée</span>
+  </div>
+</header>
+<main>
+  <section class="slider-wrap">
+    <div class="slider-top">
+      <strong style="color:var(--gold)">Comparateur interactif (glisse le curseur)</strong>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-view="front">Face</button>
+        <button class="tab" data-view="34L">3/4</button>
+        <button class="tab" data-view="smile">Sourire (ARKit)</button>
+        <button class="tab" data-view="profil">Profil</button>
+        <button class="tab" data-view="back">Dos (couture)</button>
+        <button class="tab" data-view="body">Corps &amp; mains</button>
+      </div>
+    </div>
+    <div class="cmp" id="cmp">
+      <img id="imgAfter" src="img/adam_finition/apres_front.jpg?v=1" alt="Après"/>
+      <div class="after-clip" id="clip">
+        <img id="imgBefore" src="img/adam_finition/avant_front.jpg?v=1" alt="Avant"/>
+      </div>
+      <div class="bar" id="bar"></div>
+      <div class="knob" id="knob">↔</div>
+      <div class="lbl l">AVANT (main)</div>
+      <div class="lbl r">APRÈS (finition)</div>
+    </div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+
+  <section class="notes">
+    <strong style="color:var(--ink)">Ce qui a été amélioré sur cette branche test :</strong>
+    <ul>
+      <li><strong>Visage 2K Pixar</strong> : grain de peau subtil, joues et nez légèrement rosés, quelques taches de rousseur naturelles, sourcils poil par poil, vrais cils, lèvres naturelles et suppression du défaut dans la paupière droite.</li>
+      <li><strong>Yeux vivants</strong> : blanc d'œil propre (suppression du halo gris asymétrique), iris noisette profond détaillé avec anneau sombre net et doubles reflets lumineux, regard au repos légèrement plus détendu.</li>
+      <li><strong>Cheveux bouclés crédibles</strong> : vraies mèches châtain brin par brin avec reflets chauds, tempes fondues et <strong>couture verticale à l'arrière du crâne supprimée</strong>.</li>
+      <li><strong>Teinte calibrée</strong> : suppression de la dominante orange artificielle de <code>main</code> tout en gardant un raccord propre visage/cou/mains et 100 % des 52 expressions ARKit.</li>
+    </ul>
+  </section>
+</main>
+<script>
+const V="1";
+const views=[
+  ["front","Face (neutre)"],
+  ["34L","Trois-quarts"],
+  ["smile","Sourire ARKit"],
+  ["profil","Profil"],
+  ["back","Dos — couture corrigée"],
+  ["body","Corps & teint des mains"]
+];
+const cmp=document.getElementById("cmp"),clip=document.getElementById("clip"),bar=document.getElementById("bar"),knob=document.getElementById("knob");
+const imgB=document.getElementById("imgBefore"),imgA=document.getElementById("imgAfter");
+let pct=50,drag=false;
+function setPct(p){
+  pct=Math.max(0,Math.min(100,p));
+  clip.style.width=pct+"%";
+  bar.style.left=pct+"%";
+  knob.style.left=pct+"%";
+  imgB.style.width=cmp.clientWidth+"px";
+}
+window.addEventListener("resize",()=>setPct(pct));
+function move(e){
+  const r=cmp.getBoundingClientRect();
+  const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+  setPct((x/r.width)*100);
+}
+cmp.addEventListener("pointerdown",e=>{drag=true;cmp.setPointerCapture(e.pointerId);move(e);});
+cmp.addEventListener("pointermove",e=>{if(drag)move(e);});
+cmp.addEventListener("pointerup",()=>drag=false);
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const v=btn.dataset.view;
+    imgB.src=`img/adam_finition/avant_${v}.jpg?v=${V}`;
+    imgA.src=`img/adam_finition/apres_${v}.jpg?v=${V}`;
+  };
+});
+const grid=document.getElementById("grid");
+views.forEach(([k,t])=>{
+  const el=document.createElement("div");
+  el.className="card";
+  el.innerHTML=`<h3>${t}</h3><div class="pair">
+    <figure><img src="img/adam_finition/avant_${k}.jpg?v=${V}" alt="Avant ${t}"><figcaption>AVANT</figcaption></figure>
+    <figure><img src="img/adam_finition/apres_${k}.jpg?v=${V}" alt="Après ${t}"><figcaption style="color:#a9f0b0">APRÈS</figcaption></figure>
+  </div>`;
+  grid.appendChild(el);
+});
+setTimeout(()=>setPct(50),60);
+</script>
+</body>
+</html>
